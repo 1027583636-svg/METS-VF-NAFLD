@@ -19,7 +19,7 @@ if (target %in% c("cohort","sensitivity","all")) {
   input <- file.path(root,"cohort.csv")
   if (!file.exists(input)) stop("Cohort file required. See README.md for the variable list.")
   variables <- c(names(increments),"outcome","followup_days","lastneg","entry_days",
-                 "anniversary_days","event_BMI","event_WC","event_FPG","event_HbA1c",
+                 "event_BMI","event_WC","event_FPG","event_HbA1c",
                  "event_SBP","event_DBP","event_TG","event_HDL_C")
   header <- names(read.csv(input,nrows=0))
   fields <- ifelse(header %in% variables,"numeric","NULL")

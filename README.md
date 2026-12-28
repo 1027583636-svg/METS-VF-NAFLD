@@ -51,8 +51,9 @@ For `sensitivity`, include the following additional columns.
 
 - `lastneg` gives days from baseline to the last negative ultrasound. Use 0 for a baseline lower bound and `followup_days` for censored observations.
 - `entry_days` gives the baseline day relative to a common calendar origin for all participants.
-- `anniversary_days` gives days from baseline to the first calendar anniversary (365 or 366).
 - `event_BMI`, `event_WC`, `event_FPG`, `event_HbA1c`, `event_SBP`, `event_DBP`, `event_TG` and `event_HDL_C` give measurements at the first positive ultrasound in the same units as at baseline. Leave these fields empty for censored observations.
+
+For Table S11, we excluded participants with NAFLD first detected within 365.25 days of baseline (`outcome == 1` and `followup_days <= 365.25`). This is the same one-year cutoff used in Table 4.
 
 ## Outputs
 

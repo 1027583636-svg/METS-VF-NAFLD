@@ -86,8 +86,7 @@ sensitivity <- function(d) {
   write_result(cox_models(d,sets),"reduced_models")
   interval_models(d)
   censoring_weights(d)
-  stopifnot(all(d$anniversary_days %in% 365:366))
-  early <- d$outcome==1 & d$followup_days<=d$anniversary_days
+  early <- d$outcome==1 & d$followup_days<=365.25
   write_result(cox_models(d[!early,]),"S11")
   d$outcome <- masld_status(d)
   write_result(cox_models(d),"S12")
